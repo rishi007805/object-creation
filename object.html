@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Object </title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    .output {
+      margin-top: 20px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      background-color: #f9f9f9;
+    }
+    button {
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>JavaScript Object </h1>
+  <p><strong>Name:</strong> <span id="name"></span></p>
+  <p><strong>Age:</strong> <span id="age"></span></p>
+
+  <button onclick="modifyObject()">Modify Object</button>
+  <button onclick="sayHello()">Call sayHello()</button>
+
+  <div class="output" id="output"></div>
+
+  <script>
+       const person = {
+      name: "Rishi",
+      age: 25,
+      sayHello: function() {
+        return `Hello, my name is ${this.name} and I am ${this.age} years old.`;
+      }
+    };
+
+    document.getElementById('name').textContent = person.name;
+    document.getElementById('age').textContent = person.age;
+
+    function modifyObject() {
+      person.name = "Bob";
+      person.age = 30;
+
+      document.getElementById('name').textContent = person.name;
+      document.getElementById('age').textContent = person.age;
+      document.getElementById('output').textContent = "Object modified!";
+    }
+
+    function sayHello() {
+      const message = person.sayHello();
+      document.getElementById('output').textContent = message;
+    }
+  </script>
+
+</body>
+</html>
